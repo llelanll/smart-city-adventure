@@ -8,7 +8,7 @@ function mission(stage, variant = 0) {
   const outputs = inputs.map((x) => x * factor);
   // Zero-based columns. Keep both blanks separate from the erroneous reading.
   const blanks = variant ? [3,4] : [[2,4],[1,5],[3,4],[0,3],[2,5],[1,4]][stage];
-  const fault = variant ? 1 + (variant % 5) : [1,3,2,4,0,5][stage];
+  const fault = variant ? [0,1,2,5][variant % 4] : [1,3,2,4,0,5][stage];
   const readings = outputs.slice();
   readings[fault] = variant ? outputs[fault] + 1 + (variant % 3) : [7,25,14,36,9,61][stage];
   const choices = [factor, factor - 1, factor + 1];
