@@ -1,0 +1,169 @@
+.city-life {
+  pointer-events: none;
+}
+.zone {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 0.7cqw;
+  white-space: nowrap;
+  border-radius: 4cqw;
+  padding: 0.38cqw 0.45cqw 0.38cqw 1.25cqw;
+  color: #fff;
+  background: linear-gradient(#15566c, #073149);
+  font-size: 1.85cqw;
+  border: 0.18cqw solid #ffffffc7;
+  box-shadow:
+    0 0.28cqw #032738,
+    0 0.66cqw 1.1cqw #02223570;
+}
+.zone:disabled {
+  cursor: default;
+  scale: 1;
+}
+.zone-id {
+  border-radius: 50%;
+  background: #ffffff30;
+  width: 3.1cqw;
+  line-height: 3.05cqw;
+  display: inline-block;
+}
+.zone.selected {
+  color: #573400;
+  background: linear-gradient(#fff6bc, #ffc137);
+  border-color: white;
+  box-shadow:
+    0 0.34cqw #ba710f,
+    0 0.7cqw 1cqw #52321270;
+  animation: city-pulse 2.4s infinite;
+}
+.zone.selected .zone-id {
+  background: #a54d0d;
+  color: white;
+}
+.zone small {
+  font-size: 1.45cqw;
+}
+.zone.restored {
+  color: white;
+  background: linear-gradient(#00a789, #046154);
+  box-shadow: 0 0.35cqw #073d40;
+}
+.map-award {
+  position: absolute;
+  bottom: 94%;
+  left: 50%;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 0.25cqw 0.15cqw #603700);
+}
+.map-award .star {
+  width: 3.15cqw;
+}
+.city-bar,
+.city-modes {
+  display: flex;
+  align-items: center;
+  gap: 0.45cqw;
+}
+.city-bar {
+  position: absolute;
+  bottom: 1cqw;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 0.17cqw solid #ffffffad;
+  border-radius: 2.4cqw;
+  box-shadow: 0 0.4cqw 1.2cqw #00263978;
+  background: #063448f5;
+  color: white;
+  padding: 0.52cqw 1.2cqw 0.76cqw;
+  white-space: nowrap;
+  gap: 1.4cqw;
+}
+.city-progress {
+  display: grid;
+  gap: 0.3cqw;
+  font-size: 1.65cqw;
+  text-align: center;
+}
+.city-progress progress {
+  height: 0.76cqw;
+  width: 17cqw;
+  border: none;
+  border-radius: 2cqw;
+  overflow: hidden;
+  accent-color: #4ef1ca;
+  background: #386277;
+}
+.city-progress progress::-webkit-progress-bar {
+  background: #386277;
+}
+.city-progress progress::-webkit-progress-value {
+  background: linear-gradient(90deg, #fff692, #21e3bf);
+}
+.city-modes button {
+  background: #174f62;
+  color: #edfffd;
+  box-shadow: none;
+}
+.city-modes [aria-pressed="true"] {
+  background: #95ffdb;
+  color: #064c4e;
+}
+.city-win {
+  position: absolute;
+  inset: auto 3cqw 1.6cqw;
+  display: flex;
+  justify-content: center;
+  gap: 1.6cqw;
+  align-items: center;
+  background: linear-gradient(138deg, #083950f7, #054951f2);
+  border: 0.25cqw solid #ffe181;
+  border-radius: 3cqw;
+  box-shadow: 0 0.66cqw 2cqw #05243fb3;
+  color: white;
+  text-align: center;
+  padding: 1.4cqw;
+  animation: show 0.6s both;
+}
+.city-win h1 {
+  color: #ffee95;
+  font-size: 2.54cqw;
+}
+.city-win .hero-engineer {
+  height: 24cqw;
+  animation: city-cheer 1.45s infinite ease-in-out;
+  transform-origin: 50% 95%;
+}
+.city-trophies {
+  display: flex;
+  gap: 1.1cqw;
+  justify-content: center;
+  margin: 1.15cqw auto;
+}
+.city-trophies > div {
+  display: grid;
+  justify-items: center;
+  gap: 0.4cqw;
+  font-size: 1.48cqw;
+  animation: reward 0.7s calc(var(--i) * 0.15s) both;
+}
+.city-trophies .cup {
+  width: 10cqw;
+  height: 9cqw;
+  object-fit: contain;
+  filter: drop-shadow(0 0 0.6cqw #fff6a37a);
+}
+.city-trophies .star {
+  width: 2.3cqw;
+}
+@keyframes city-pulse {
+  50% {
+    filter: drop-shadow(0 0 0.75cqw gold);
+  }
+}
+@keyframes city-cheer {
+  45% {
+    transform: translateY(-0.8cqw) rotate(-4deg);
+  }
+}

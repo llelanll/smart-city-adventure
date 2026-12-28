@@ -1,0 +1,246 @@
+.work-site {
+  position: relative;
+  height: 31cqw;
+  background-size: 100% 100%;
+  overflow: hidden;
+  user-select: none;
+  direction: ltr;
+}
+.work-site .part,
+.work-site button,
+.trainset,
+.tracks,
+.power-line {
+  position: absolute;
+}
+.work-site .part {
+  pointer-events: none;
+  filter: drop-shadow(0 0.55cqw 0.34cqw #052c3850);
+}
+.work-site .idle {
+  filter: grayscale(0.8) brightness(0.62);
+}
+.work-site .sunlit {
+  filter: drop-shadow(0 0 1cqw #ffee88) brightness(1.2);
+}
+.work-site button {
+  padding: 0;
+  touch-action: none;
+  background: #fff9;
+  border: 0.25cqw dashed white;
+  box-shadow: 0 0 1cqw #00616b;
+  scale: 1;
+}
+.work-site button img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.scene-source {
+  z-index: 2;
+  cursor: grab;
+}
+.work-site .scene-target {
+  background: #005c6b99;
+}
+.scene-target img {
+  opacity: 0.7;
+}
+.holding .scene-target {
+  box-shadow: 0 0 1.3cqw 1cqw #ffce40;
+}
+.assembled .scene-target {
+  pointer-events: none;
+  background: none;
+  box-shadow: none;
+  border: 0;
+}
+.assembled .scene-target img {
+  opacity: 1;
+}
+.scene-status {
+  position: absolute;
+  top: 7.5cqw;
+  left: 3%;
+  direction: rtl;
+  border-radius: 2cqw;
+  background: #063448f5;
+  color: white;
+  font-size: 1.58cqw;
+  padding: 0.55cqw 1.3cqw;
+  z-index: 1;
+}
+.spinning {
+  transform-origin: 51% 66%;
+  animation: rotor-turn 4s linear infinite;
+}
+@keyframes rotor-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.charging {
+  animation: fillup 0.8s both;
+}
+@keyframes fillup {
+  from {
+    clip-path: inset(100% 0 0);
+  }
+  to {
+    clip-path: inset(var(--level) 0 0);
+  }
+}
+.power-line {
+  left: 33%;
+  width: 49%;
+  height: 0.65cqw;
+  bottom: 3cqw;
+  background: linear-gradient(90deg, #11cbfb, white, #00adcb);
+  background-size: 7cqw;
+  animation: wire 0.6s linear infinite;
+  box-shadow: 0 0 1cqw cyan;
+}
+.power-line.flow {
+  left: 15%;
+  width: 57%;
+  bottom: 6.7cqw;
+}
+@keyframes wire {
+  to {
+    background-position: 7cqw;
+  }
+}
+.working {
+  transform-origin: 40% 85%;
+  animation: crane 1.45s infinite alternate ease-in-out;
+}
+.mirrored {
+  scale: -1 1;
+}
+@keyframes crane {
+  to {
+    transform: rotate(13deg);
+  }
+}
+.carried {
+  animation: delivery 3s linear infinite;
+}
+@keyframes delivery {
+  to {
+    translate: 33cqw -7cqw;
+  }
+}
+.dancing {
+  animation: dance 0.56s ease-in-out infinite alternate;
+}
+@keyframes dance {
+  from {
+    rotate: -6deg;
+  }
+  to {
+    rotate: 6deg;
+    translate: 0 -2cqw;
+  }
+}
+.tracks {
+  bottom: 3.2cqw;
+  left: 0;
+  width: 100%;
+  height: 1.6cqw;
+  background: linear-gradient(#436276, white, #379aa3, #133950);
+  clip-path: inset(0 43% 0 0);
+}
+.tracks.fixed {
+  clip-path: none;
+  box-shadow: 0 0 0.8cqw #77fff2;
+}
+.trainset {
+  inset: 0;
+}
+.moving {
+  animation: journey 7s linear infinite;
+}
+@keyframes journey {
+  0%,
+  12% {
+    translate: 0;
+  }
+  56% {
+    translate: 103%;
+  }
+  56.01% {
+    translate: -103%;
+  }
+  100% {
+    translate: 0;
+  }
+}
+.slide-open {
+  transform-origin: left;
+  animation: open-doors 1s both;
+}
+@keyframes open-doors {
+  to {
+    transform: scaleX(0.12);
+  }
+}
+.boarding {
+  animation: board 2.3s both;
+}
+@keyframes board {
+  to {
+    translate: 21cqw -3cqw;
+    scale: 0.4;
+    opacity: 0;
+  }
+}
+.gushing,
+.flutter,
+.flying,
+.sprouting {
+  transform-origin: center bottom;
+}
+.gushing {
+  animation: splash 0.5s alternate infinite;
+}
+@keyframes splash {
+  to {
+    scale: 1 1.08;
+    filter: brightness(1.25);
+  }
+}
+.sprouting {
+  animation: sprout 1s both;
+}
+@keyframes sprout {
+  from {
+    scale: 0.4;
+  }
+}
+.flutter {
+  animation: flutter 0.38s alternate infinite;
+}
+@keyframes flutter {
+  to {
+    scale: 0.5 1;
+    translate: 0 -1cqw;
+  }
+}
+.flying {
+  animation: soar 8s ease-in-out alternate infinite;
+}
+@keyframes soar {
+  to {
+    translate: -49cqw -1cqw;
+  }
+}
+.returning {
+  animation: return-deer 1.6s both;
+}
+@keyframes return-deer {
+  from {
+    translate: 35cqw;
+    opacity: 0;
+  }
+}

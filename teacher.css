@@ -1,0 +1,166 @@
+.faculty {
+  position: absolute;
+  inset: 7.6cqw 1.6cqw 1.2cqw;
+  background: linear-gradient(135deg, #fff, #e9fff9);
+  border-radius: 2cqw;
+  box-shadow: 0 0 0 100vw #002c40aa;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  flex-direction: column;
+  font-size: 1.52cqw;
+  text-align: center;
+  padding: 0.45cqw;
+}
+.faculty h1 {
+  font-size: 2.5cqw;
+}
+.faculty h2 {
+  font-size: 2.25cqw;
+  margin: 0;
+}
+.faculty .caution {
+  color: #932f20;
+}
+.faculty button {
+  font-size: 1.62cqw;
+}
+.faculty .monitor {
+  table-layout: fixed;
+  width: 99%;
+  border-spacing: 0.24cqw;
+  font-size: 1.42cqw;
+}
+.faculty .monitor :is(td, th) {
+  width: auto;
+  height: 3.75cqw;
+  border-radius: 0.55cqw;
+  padding: 0.08cqw;
+  white-space: nowrap;
+}
+.faculty .monitor th {
+  font-size: 1.32cqw;
+  height: 2.75cqw;
+}
+.faculty .monitor td {
+  background: #d8eee9;
+}
+.faculty .monitor tr:nth-child(even) td {
+  background: #eff8f6;
+}
+.faculty .monitor button {
+  min-height: 3.4cqw;
+  font-size: 1.43cqw;
+  border-radius: 0.65cqw;
+  padding: 0.32cqw 0 0.12cqw;
+  margin-bottom: 0.12cqw;
+  box-shadow: 0 0.16cqw 0.24cqw #022a3a42;
+}
+.faculty .monitor button:not(.go) {
+  color: white;
+  background: #036b65;
+}
+#paper {
+  display: none;
+}
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+@media print {
+  html,
+  body {
+    display: block !important;
+    height: auto !important;
+    background: white !important;
+    color: #111;
+    font:
+      700 12pt/1.55 Taj,
+      Arial,
+      sans-serif;
+  }
+  body:has(#paper) > :not(#paper) {
+    display: none !important;
+  }
+  #paper {
+    display: block;
+    text-align: center;
+  }
+  #paper h1 {
+    font-size: 21pt;
+  }
+  #paper h2 {
+    font-size: 16pt;
+    margin: 1em 0;
+  }
+  #paper h3 {
+    font-size: 14pt;
+    color: #075266;
+    margin: 0.5em 0;
+  }
+  #paper p {
+    margin: 1em 0;
+  }
+  #paper table {
+    font-size: 9pt;
+    width: 100%;
+    margin: 10mm auto;
+    border-collapse: collapse;
+  }
+  #paper :is(td, th) {
+    border: 1px solid #647778;
+    background: white;
+    color: #111;
+    width: auto;
+    font-size: 9pt;
+    height: 11mm;
+    border-radius: 0;
+    overflow-wrap: anywhere;
+  }
+  .paper-card,
+  .certificate {
+    break-inside: avoid;
+    border: 1pt solid #075266;
+    padding: 4mm;
+  }
+  .paper-card {
+    height: 130mm;
+  }
+  .paper-card:nth-child(odd) {
+    margin-bottom: 3mm;
+  }
+  .paper-card:nth-child(even):not(:last-child),
+  .certificate:not(:last-child) {
+    break-after: page;
+  }
+  .paper-card > div {
+    display: flex;
+  }
+  .paper-form {
+    padding: 0 3mm;
+    width: 50%;
+    text-align: right;
+  }
+  .paper-form + .paper-form {
+    border-right: 1pt dashed #999;
+  }
+  #paper .paper-card p {
+    margin: 0.3em 0;
+  }
+  #paper .paper-card h2 {
+    margin: 0;
+  }
+  #paper .certificate {
+    padding: 25mm 12mm;
+    height: 253mm;
+    border: 6pt double #b77d11;
+    font-size: 17pt;
+  }
+  #paper .certificate h1 {
+    font-size: 32pt;
+    margin: 12mm 0;
+  }
+  #paper .certificate h2 {
+    font-size: 22pt;
+  }
+}
