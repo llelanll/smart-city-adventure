@@ -34,17 +34,17 @@ function assessmentItems(team, post) {
       choices: [a, a + 1, a - 1].map((n) => "الضرب في " + digit(n)),
     },
     {
-      title: "ما المخرج المفقود في هذا الجدول؟",
+      title: "ما المُخْرَجَة المفقودة في هذا الجدول؟",
       inputs: [1, 2, 3, x],
       outputs: [b, 2 * b, 3 * b, "؟"],
       choices: [b * x, b * (x - 1), b * (x + 1)].map((n) => digit(n)),
     },
     {
-      title: "أيّ مدخل له مخرج خاطئ؟ اختاري المدخل مع التصحيح.",
+      title: "أيّ مُدْخَلَة لها مُخْرَجَة خاطئة؟ اختاري التصحيح.",
       inputs,
       outputs: inputs.map((n) => n * c + (n === fault ? 1 : 0)),
       choices: corrections.map(
-        (n) => "المدخل " + digit(n) + " ومخرجه " + digit(n * c),
+        (n) => "المُدْخَلَة " + digit(n) + " ومُخْرَجَتها " + digit(n * c),
       ),
     },
   ].map((item, skill) => {
@@ -134,7 +134,7 @@ function teacherTable(printing = false) {
     };
     return `<tr>
       <td>${printing ? digit(i + 1) : teacherButton("stage" + i, "فتح " + digit(i + 1), state.team === i ? "go" : "")}</td>
-      <td>${digit(g.step)} من ٥</td>
+      <td>${digit(g.step)} من ٥ ${g.step===5?(g.hints?"بتلميح":"مستقل"):""}</td>
       <td>${digit(g.correct)}</td><td>${digit(g.wrong)}</td>
       <td>${digit(g.correct + g.wrong)}</td><td>${digit(g.hints)}</td>
       <td><bdi dir="ltr">${digit(teacherTime(g.seconds))}</bdi></td>
@@ -158,13 +158,14 @@ function teacher() {
     <div class="row"><h1>لوحة المعلمة</h1>
       ${teacherButton("map", "الخريطة")}
       ${teacherButton("reset", "إعادة ضبط الحصة", "caution")}</div>
-    <p>ابدئي المؤقت من أعلى الشاشة. اختاري التقويم القبلي قبل اللعب والبعدي بعد إنجاز المهمات الخمس.</p>
+    <p>القبلي والبعدي هنا تدريب جماعي اختياري فقط. لقياس الأثر استخدمي بطاقات الطالبات الورقية.</p>
     ${teacherTable()}
-    <p>النتائج للمجموعات فقط · الزمن بالدقائق والثواني · الفرق بالنقاط المئوية · الشرطة تعني أن النتيجة غير متاحة</p>
+    <p>المشاركة من ٥ أدوار · الزمن بالدقائق والثواني · الفرق بالنقاط المئوية</p>
     <div class="row">
       ${teacherButton("csv", "تصدير النتائج CSV", "go")}
       ${teacherButton("report", "طباعة التقرير")}
       ${teacherButton("cards", "٣٠ بطاقة فردية")}
+      ${teacherButton("create","ابتكري محطتك")}
       ${state.groups.some((g) => g.step === 5) ? teacherButton("certs", "شهادات الإنجاز") : ""}
     </div>`,
     (action) => {
@@ -184,7 +185,7 @@ function teacher() {
 }
 
 function exportCSV() {
-  const skills = ["اكتشاف القاعدة", "إيجاد المخرج", "تصحيح الخطأ"];
+  const skills = ["اكتشاف القاعدة", "إيجاد المُخْرَجَة", "تصحيح الخطأ"];
   const headers = [
     "المجموعة",
     "المهمات المنجزة",
@@ -239,21 +240,21 @@ function exportCSV() {
 function individualCards() {
   // Two anonymous cards per A4 sheet. The teacher can fold the second form away.
   const questions = (
-    post,
-  ) => `<div class="paper-form"><h3>التقويم ${post ? "البعدي" : "القبلي"}</h3>
+    post, i,
+  ) => `<div class="paper-form"><h3>بطاقة ${digit(i+1)} · التقويم ${post ? "البعدي" : "القبلي"}</h3>
     <p>١. ما قاعدة الضرب؟</p>
     <p>المدخلات ١، ٢، ٣ · المخرجات ${post ? "٥، ١٠، ١٥" : "٤، ٨، ١٢"}</p>
     <p>القاعدة ..................................</p>
-    <p>٢. إذا كانت القاعدة الضرب في ${post ? "٤" : "٥"}، فما مخرج المدخل ٦؟ ............</p>
+    <p>٢. إذا كانت القاعدة الضرب في ${post ? "٤" : "٥"}، فما مُخْرَجَة المُدْخَلَة ٦؟ ............</p>
     <p>٣. المدخلات ١، ٢، ٣، ٤</p>
     <p>المخرجات ${post ? "٧، ١٤، ٢١، ٢٩" : "٦، ١٢، ١٩، ٢٤"}</p>
-    <p>المدخل ذو الخطأ ....... والصواب .......</p>
-    <p>الدرجة الفردية ........ من ٣</p></div>`;
+    <p>المُدْخَلَة المقابلة للخطأ ....... والصواب .......</p>
+    <p>٤. كيف عرفتِ التصحيح؟ ................</p><p>الدرجة الفردية ........ من ٤</p></div>`;
   return Array.from(
     { length: 30 },
     (_, i) => `<article class="paper-card">
     <h2>إنقاذ المدينة الذكية · بطاقة فردية ${digit(i + 1)}</h2>
-    <div>${questions(false)}${questions(true)}</div></article>`,
+    <div>${questions(false,i)}${questions(true,i)}</div></article>`,
   ).join("");
 }
 

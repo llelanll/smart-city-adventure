@@ -6,9 +6,11 @@ function mission(stage, variant = 0) {
     ? [1, 2, 3, 4 + (variant % 2), 6 + (variant % 2), 8 + (variant % 3)]
     : [1, 2, 3, a, b, b + 1];
   const outputs = inputs.map((x) => x * factor);
-  const fault = variant ? 1 + (variant % 5) : 5;
+  // Zero-based columns. Keep both blanks separate from the erroneous reading.
+  const blanks = variant ? [3,4] : [[2,4],[1,5],[3,4],[0,3],[2,5],[1,4]][stage];
+  const fault = variant ? 1 + (variant % 5) : [1,3,2,4,0,5][stage];
   const readings = outputs.slice();
-  readings[fault] = variant ? outputs[fault] + 1 + (variant % 3) : outputs[4];
+  readings[fault] = variant ? outputs[fault] + 1 + (variant % 3) : [7,25,14,36,9,61][stage];
   const choices = [factor, factor - 1, factor + 1];
   for (let i = 0; i < (stage + variant + 1) % 3; i++)
     choices.push(choices.shift());
@@ -16,10 +18,10 @@ function mission(stage, variant = 0) {
     factor,
     inputs,
     outputs,
-    readings,
+    readings, blanks,
     fault,
     choices,
-    answers: [factor, outputs[3], outputs[4], fault, outputs[fault]],
+    answers: [factor, ...blanks.map(i => outputs[i]), fault, outputs[fault]],
   };
 }
 // A hint affects only the independence rating, never access to the next task.

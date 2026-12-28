@@ -435,3 +435,15 @@ aside {
 main:has(.keypad) header {
   visibility: hidden;
 }
+
+.create {display:flex;align-items:center;gap:3cqw;font-size:2cqw}
+.create img {height:34cqw}
+#countdown {color:#007369;font-size:4cqw}
+@media screen and (max-height:540px){
+  main header button,.lesson .speech button,main .exercise button {font-size:1.94cqw;padding-inline:.85cqw}
+  main .lesson .speech p {font-size:2.05cqw}
+  main .exercise td {font-size:2.5cqw}
+}
+@media screen and (orientation:portrait){
+  body:after {content:"أديري الهاتف أفقيًا لتكبير اللعبة، أو كبّري بإصبعين";position:fixed;bottom:10vh;color:white;font: bold 4vw Arial;text-align:center;pointer-events:none}
+}

@@ -236,21 +236,21 @@ const modes = { class: "الحصة", practice: "تدريب", challenge: "تحد�
 function lesson() {
   const g = current(),
     s = g.step;
-  const { inputs, outputs, factor, readings, fault, choices } = mission(
+  const { inputs, outputs, factor, readings, blanks, fault, choices } = mission(
     stage,
     g.variant,
   );
   const [input, output, story] = units[stage];
-  const x = inputs[s === 1 ? 3 : s === 2 ? 4 : fault];
+  const x = inputs[blanks[s-1] ?? fault];
   const task = [
-    story,
-    "أوجدي المخرج للمدخل " + digit(x),
-    "أكملي المخرج للمدخل " + digit(x),
-    "تغيّرت قراءة واحدة. المسِي المخرج الخاطئ.",
-    "صحّحي المخرج للمدخل " + digit(x),
+    story + " تجاهلي قراءة خاطئة.",
+    "أوجدي المُخْرَجَة للمُدْخَلَة " + digit(x),
+    "أكملي المُخْرَجَة للمُدْخَلَة " + digit(x),
+    "المسي المُخْرَجَة الخاطئة.",
+    "صحّحي المُخْرَجَة للمُدْخَلَة " + digit(x),
     "فزتنّ بكأس " + prizes[stage],
   ][s];
-  const last = [0, 3, 4, fault, fault][s - 1];
+  const last = [inputs.findIndex((_,i)=>!blanks.includes(i)&&i!==fault), ...blanks, fault, fault][s - 1];
   const explanation =
     s === 0
       ? names[stage]
@@ -298,11 +298,11 @@ function lesson() {
       if (s === 3) return btn(digit(readings[i]), "pick" + i);
       if (
         (s === 4 && i === fault) ||
-        (s === 1 && i === 3) ||
-        (s === 2 && i === 4)
+        (s === 1 && i === blanks[0]) ||
+        (s === 2 && i === blanks[1])
       )
         return btn("؟", "pad", "go");
-      return s < 3 && i >= 3 + s ? "—" : digit(v);
+      return s < 3 && blanks.slice(s).includes(i) ? "—" : digit(readings[i]);
     });
     const table =
       '<table dir="rtl"><tr><th>المدخلات (' +
@@ -336,6 +336,7 @@ function render() {
     digit(state.team + 1) +
     (view === "play" && g.step < 5 ? " · الطالبة " + digit(g.step + 1) : "");
   $("#timer").disabled = state.mode !== "class";
+  if (view === "create") return creative();
   if (view === "teacher") return teacher();
   if (view === "play") return lesson();
   if (view === "map" || view === "final") {
@@ -377,10 +378,10 @@ function render() {
 function pad() {
   const g = current(),
     m = mission(stage, g.variant);
-  const x = m.inputs[g.step === 1 ? 3 : g.step === 2 ? 4 : m.fault];
+  const x = m.inputs[m.blanks[g.step-1] ?? m.fault];
   screenArea.insertAdjacentHTML(
     "beforeend",
-    '<div class="keypad" role="dialog" aria-label="لوحة الأرقام"><div><p>المدخل ' +
+    '<div class="keypad" role="dialog" aria-label="لوحة الأرقام"><div><p>المُدْخَلَة ' +
       digit(x) +
       " · القاعدة × " +
       digit(m.factor) +
@@ -412,10 +413,10 @@ function answer(value) {
     save();
     return guide(
       s === 0
-        ? "فكّري في العلاقة بين المدخل والمخرج. اختبري القاعدة على زوجين."
+        ? "فكّري في العلاقة بين المُدْخَلَة والمُخْرَجَة. اختبري القاعدة على زوجين."
         : s === 3
-          ? "اضربي كل مدخل في القاعدة، ثم قارني الناتج بالمخرج المعروض."
-          : "اجمعي مخرج المدخل ١ مع نفسه بعدد مرات المدخل المطلوب.",
+          ? "اضربي كل مُدْخَلَة في العامل وقارني الناتج بما في الجدول."
+          : "اضربي المُدْخَلَة المطلوبة في عامل الضرب.",
     );
   }
   g.correct++;
@@ -457,6 +458,15 @@ screenArea.onclick = (e) => {
   if (!action) return;
   const g = current(),
     s = g.step;
+  if (action === "create") return go("create");
+  if (action === "count") {
+    if (state.until) stopCreative();
+    else state.until = Date.now() + (state.left || 300)*1000;
+    save(); return creative();
+  }
+  if (action === "restart") {
+    state.left=300; state.until=0; save(); return creative();
+  }
   if (action === "clear") {
     deadline = 0;
     state = fresh();
@@ -510,16 +520,16 @@ screenArea.onclick = (e) => {
     }
     return guide(
       [
-        "كم يساوي المخرج عند المدخل ١؟ اختبري فكرتك عند ٢.",
-        "ضاعفي مخرج ٢، وأضيفي مخرج ١ إذا كان المدخل ٥.",
-        "اجمعي مخرجات مدخلين مجموعهما يساوي المدخل المطلوب.",
-        "قارني كل مخرج بحاصل ضرب مدخله في القاعدة.",
-        "اجمعي قيمة القاعدة مرة لكل وحدة من المدخل.",
+        "جرّبي كل عامل. أيّها يوافق ثلاثة أزواج؟",
+        "اجمعي عامل الضرب بعدد مرات المُدْخَلَة.",
+        "اضربي المُدْخَلَة في العامل نفسه.",
+        "قارني كل مُخْرَجَة بحاصل ضرب مُدْخَلَتها في العامل.",
+        "اجمعي قيمة القاعدة مرة لكل وحدة من المُدْخَلَة.",
         "نضرب عدد " +
           units[stage][0] +
           " في " +
           digit(m.factor) +
-          " لإيجاد المخرج.",
+          " لإيجاد المُخْرَجَة.",
       ][s],
     );
   }
@@ -626,3 +636,36 @@ Promise.all(sprites.map((i) => i.decode()))
       }),
   )
   .catch(() => tell("تعذر تحميل المركبات"));
+
+function creativeSeconds() {
+  return state.until ? Math.max(0, Math.ceil((state.until-Date.now())/1000)) : (state.left ?? 300);
+}
+function stopCreative() {
+  state.left=creativeSeconds();
+  state.until=0;
+}
+function creative(){
+  const seconds=creativeSeconds();
+  screenArea.innerHTML=panel(`<div class="create">
+    <img src="assets/irrigation/engineer.png" alt="المهندسة">
+    <div><h1>ابتكري محطتك</h1>
+    <p>١ · اختَرن خدمة للحي واكتبن جدولًا بأربع مُدْخَلَات.</p>
+    <p>٢ · اخترن عامل ضرب سرّيًا وغيّرن مُخْرَجَة واحدة.</p>
+    <p>٣ · تبادلن البطاقات وصحّحن الخطأ بجملة ضرب.</p>
+    <b id="countdown" dir="ltr">${digit(teacherTime(seconds))}</b>
+    <p id="phase"></p>
+    ${row(btn(state.until?"إيقاف":seconds===300?"بدء التحدي":seconds?"متابعة":"جولة جديدة","count","go")+btn("إعادة","restart")+home)}
+    </div></div>`);
+  creativeTick();
+}
+function creativeTick(){
+  if(state.until && !creativeSeconds()){
+    stopCreative(); save();
+    if(view==="create") return creative();
+  }
+  if(view!=="create") return;
+  const n=creativeSeconds();
+  $("#countdown").textContent=digit(teacherTime(n));
+  $("#phase").textContent=n>120?"٣ دقائق للتصميم ثم دقيقتان للمراجعة":n?"تبادلن البطاقات الآن مع المجموعة المجاورة":"انتهى الوقت. كيف تحققتن من الحل؟";
+}
+setInterval(creativeTick,250);

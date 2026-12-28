@@ -20,7 +20,7 @@ function city(final = false) {
               `<div style="--i:${i}">${trophy(i)}<b>المجموعة ${digit(i + 1)}</b><div>${stars(g.stars)}</div></div>`,
           )
           .join("")}</div>
-        <div class="row"><button class="go" data-act="teacher">إنجاز المجموعات ونتائج التعلّم</button>
+        <div class="row"><button class="go" data-act="teacher">لوحة المعلمة</button><button data-act="create">ابتكري محطتك</button>
         <button data-act="map">المدينة · ١٠٠٪</button></div>
       </div>
     </div>`
